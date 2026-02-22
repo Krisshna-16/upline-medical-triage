@@ -3,7 +3,7 @@ import { Mic, Loader2, AlertTriangle, CheckCircle, Volume2 } from 'lucide-react'
 import { useAudioRecorder } from '../useAudioRecorder';
 import { extractSymptoms, evaluateUrgency, EMERGENCY_SYMPTOMS, WARNING_SYMPTOMS } from '../triageEngine';
 
-export default function VoiceTriage() {
+export default function VoiceTriage({ onTriageComplete }) {
     const [status, setStatus] = useState('idle'); // idle, loading_model, ready, recording, processing, complete, error
     const [transcription, setTranscription] = useState('');
     const [triageResult, setTriageResult] = useState(null);
@@ -57,15 +57,17 @@ export default function VoiceTriage() {
     const processTriage = (text) => {
         if (!text || text.trim() === '') {
             setSymptoms([]);
-            setTriageResult({
+            const noAudioResult = {
                 level: 'NO_AUDIO',
                 actions: [
                     "We didn't catch any speech.",
                     "Please ensure your microphone is working, not physically muted, and try again.",
                     "If the issue persists, your browser might be blocking audio capture."
                 ]
-            });
+            };
+            setTriageResult(noAudioResult);
             setManualSelectionMode(true);
+            if (onTriageComplete) onTriageComplete(noAudioResult, []);
             return;
         }
 
@@ -74,6 +76,7 @@ export default function VoiceTriage() {
 
         setSymptoms(detected);
         setTriageResult(urgency);
+        if (onTriageComplete) onTriageComplete(urgency, detected);
 
         // Text-to-Speech Feedback
         if ('speechSynthesis' in window) {
