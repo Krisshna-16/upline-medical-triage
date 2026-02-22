@@ -1,0 +1,48 @@
+:root {
+  --primary: #3b82f6;
+  /* Slate/Blue for Peace */
+  --primary-hover: #2563eb;
+  --bg-color: #020617;
+  /* Slate 950 */
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --emergency-red: #ef4444;
+  --emergency-red-glow: rgba(239, 68, 68, 0.4);
+  --emergency-bg: #450a0a;
+  --glass-bg: rgba(15, 23, 42, 0.7);
+  --glass-border: rgba(51, 65, 85, 0.5);
+
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container {
+  min-height: 100vh;
+  transition: background-color 0.8s ease;
+}
+
+.peace-theme {
+  background-color: #0f172a;
+}
+
+.emergency-theme {
+  background-color: #000000;
+}
